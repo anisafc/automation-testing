@@ -10,6 +10,7 @@ public class ProductPage {
         WebDriver driver;
         WebDriverWait wait;
 
+        //hallo
         public ProductPage(WebDriver driver){
             this.driver=driver;
             this.wait = new WebDriverWait(driver, Duration.ofSeconds(45));
