@@ -1,11 +1,10 @@
 package test;
 
 import base.BaseTest;
+import io.qameta.allure.Description;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-import page.CartPage;
-import page.PaymentPage;
-import page.ProductPage;
+import page.*;
 
 public class COProductTest extends BaseTest {
     //WebDriver driver = new ChromeDriver(); ini di disable karena sudah di deklarasi browsernya di base test
@@ -21,11 +20,14 @@ public class COProductTest extends BaseTest {
 
     //ini testcase ada login sampai checkout payment dan menggunakan testNg
     @Test
+
+    @Description("Test to verify to checkout Process")
     public void checkoutProcessTest(){
         PaymentPage paymentPage = new PaymentPage(getDriver());
         //login();
         selectProduct();
-        checkoutCart();
+        clickCheckoutCart();
+        clickCOPlaceOrder();
         processPayment();
         Assert.assertTrue(paymentPage.isCongratsMessageDisplayed(), "Checkout Payment Failed");
     }
@@ -39,22 +41,31 @@ public class COProductTest extends BaseTest {
         loginPage.clickLogin();
     }*/
 
+    @Description ("Click Select Product")
     public void selectProduct() {
         ProductPage product = new ProductPage(getDriver());
         product.navigateProductPage();
-        product.updateQuantity();
         product.clickViewProduct();
+        product.updateQuantity("5");
+        product.clickAddToCart();
         product.clickViewCart();
     }
 
-    public void checkoutCart() {
+    @Description("Click Checkout Cart")
+    public void clickCheckoutCart() {
         CartPage checkout = new CartPage(getDriver());
+        Assert.assertEquals(checkout.verifyCount(), "5", "Tidak Sesuai Jumlahnya");
         checkout.clickProcessCheckOut();
-        checkout.inputMessage("Taruh box biasa");
-        checkout.clickPlaceOrder();
-
     }
 
+    @Description("Click CO Place Order")
+    public void clickCOPlaceOrder(){
+        CheckoutPage coplaceorder = new CheckoutPage((getDriver()));
+        coplaceorder.inputMessages("Taruh box biasa");
+        coplaceorder.clickPlaceOrder();
+    }
+
+    @Description("Click Process Payment")
     public void processPayment() {
         PaymentPage pay = new PaymentPage(getDriver());
         pay.inputNameCard("Anisa Styles");
@@ -65,5 +76,10 @@ public class COProductTest extends BaseTest {
         pay.selectPayAndConfirm();
         pay.verifyPaymentSuccess("Congratulations! Your order has been confirmed!");
     }
+
+/*    public void backHome(){
+        HomePage home = new HomePage(getDriver());
+        home.navigateToMenuHome();
+    }*/
 
 }

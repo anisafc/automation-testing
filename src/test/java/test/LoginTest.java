@@ -40,8 +40,8 @@ public class LoginTest {
     public void checkoutCart() {
         CartPage checkout = new CartPage(driver);
         checkout.clickProcessCheckOut();
-        checkout.inputMessage("Taruh box biasa");
-        checkout.clickPlaceOrder();
+        //checkout.inputMessage("Taruh box biasa");
+        //checkout.clickPlaceOrder();
 
     }
 

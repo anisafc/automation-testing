@@ -1,0 +1,12 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
+<suite name="Suite1">
+    <listeners>
+        <listener class-name="base.TestListener"></listener>
+    </listeners>
+    <test name="Regression1">
+        <classes>
+            <class name="test.COProductTest"/> <!--Sesuaikan dengan nama class test-->
+            <!--<class name="tests.SearchTest"/> Sesuaikan dengan nama class test-->
+        </classes>
+    </test>
+</suite>

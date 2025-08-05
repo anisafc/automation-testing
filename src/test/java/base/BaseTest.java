@@ -11,18 +11,22 @@ import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 
 public class BaseTest {
-    WebDriver driver;
+    //WebDriver driver;
+
+    protected static ThreadLocal<WebDriver> driverThreadLocal = new ThreadLocal<>();
 
     @BeforeMethod
     public void setUp(){
         initDriver();
-        CommonSteps commonSteps = new CommonSteps(driver);
+        CommonSteps commonSteps = new CommonSteps(getDriver());
         commonSteps.loginToDashboard();
         /*driver = new ChromeDriver();
         driver.manage().window().maximize();*/
     }
 
     public void initDriver(){
+        WebDriver driver;
+
         switch (System.getProperty("browser", "chrome").toLowerCase()){
             case "firefox":
                 FirefoxOptions firefoxOptions = new FirefoxOptions();
@@ -44,14 +48,17 @@ public class BaseTest {
                 driver.manage().window().maximize();
                 break;
         }
+        driverThreadLocal.set(driver);
     }
 
     public WebDriver getDriver(){
-        return driver;
+        return driverThreadLocal.get();
     }
+
 
     @AfterMethod
     public void tearDown(){
+        WebDriver driver = driverThreadLocal.get();
         if (driver != null) {
             driver.quit();
         }
